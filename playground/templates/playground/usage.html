@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gateway Usage</title>
+  <style>
+    body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: #172231; background: #f3f6fa; }
+    main { max-width: 70rem; margin: 3rem auto; padding: 0 1rem; }
+    form, section { background: white; border: 1px solid #d4dce6; border-radius: 12px; padding: 1.25rem; margin: 1rem 0; }
+    input, button { padding: .55rem; font: inherit; }
+    button { background: #174a8b; color: white; border: 0; border-radius: 6px; cursor: pointer; }
+    .errorlist { color: #9b1c23; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: .6rem; text-align: left; border-bottom: 1px solid #d4dce6; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="{% url 'playground' %}">Playground</a></nav>
+    <h1>Gateway Usage</h1>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Load usage</button>
+    </form>
+
+    {% if summary %}
+      <section>
+        <h2>All-time usage</h2>
+        <ul>
+          <li>Requests: {{ summary.request_count }}</li>
+          <li>Total tokens: {{ summary.total_tokens }}</li>
+          <li>Estimated cost: ${{ summary.estimated_cost_usd }}</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Recent requests</h2>
+        {% if recent %}
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Request ID</th>
+                  <th scope="col">Model</th>
+                  <th scope="col">Tokens</th>
+                  <th scope="col">Estimated cost</th>
+                  <th scope="col">Gemini latency</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in recent %}
+                  <tr>
+                    <td><code>{{ row.request_id }}</code></td>
+                    <td>{{ row.model }}</td>
+                    <td>{{ row.total_tokens }}</td>
+                    <td>${{ row.estimated_cost_usd }}</td>
+                    <td>{{ row.latency_ms }} ms</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p>No usage recorded for this key yet.</p>
+        {% endif %}
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>

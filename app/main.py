@@ -12,8 +12,11 @@ from pydantic import BaseModel, Field
 from app.auth import require_api_key
 from app.db import connect_db
 from app.gemini import generate_text
+from app.usage import router as usage_router
 
 app = FastAPI(title="LLM Gateway")
+
+app.include_router(usage_router)
 
 # Standard paid rates for text requests on Gemini 3.1 Flash-Lite.
 INPUT_USD_PER_MILLION = Decimal("0.25")

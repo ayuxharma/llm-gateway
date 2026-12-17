@@ -3,3 +3,4 @@ uvicorn
 google-genai
 psycopg[binary]
 python-dotenv
+Django>=6.0,<6.1

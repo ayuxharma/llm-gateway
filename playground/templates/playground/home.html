@@ -31,6 +31,8 @@
         <h2>Answer</h2>
         <p class="answer">{{ result.answer }}</p>
         <dl>
+          <dt>Answer source</dt>
+          <dd>{% if result.cache_status == "exact" %}Redis cache{% else %}Gemini{% endif %}</dd>
           <dt>Model</dt>
           <dd>{{ result.model }}</dd>
           <dt>Total tokens</dt>

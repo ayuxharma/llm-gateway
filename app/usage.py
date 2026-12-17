@@ -39,7 +39,7 @@ def recent_usage(api_key_id: Annotated[int, Depends(require_api_key)]):
                     """
                     SELECT request_id, model, total_tokens,
                            estimated_cost_usd::text AS estimated_cost_usd,
-                           latency_ms, created_at
+                           latency_ms, created_at, cache_status
                     FROM usage_events
                     WHERE api_key_id = %s
                     ORDER BY created_at DESC, request_id DESC

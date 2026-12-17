@@ -49,6 +49,7 @@
                   <th scope="col">Tokens</th>
                   <th scope="col">Estimated cost</th>
                   <th scope="col">Gemini latency</th>
+                  <th scope="col">Answer source</th>
                 </tr>
               </thead>
               <tbody>
@@ -56,6 +57,7 @@
                   <tr>
                     <td><code>{{ row.request_id }}</code></td>
                     <td>{{ row.model }}</td>
+                    <td>{% if row.cache_status == "exact" %}Redis cache{% else %}Gemini{% endif %}</td>
                     <td>{{ row.total_tokens }}</td>
                     <td>${{ row.estimated_cost_usd }}</td>
                     <td>{{ row.latency_ms }} ms</td>
